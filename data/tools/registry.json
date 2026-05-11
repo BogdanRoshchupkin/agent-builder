@@ -1,0 +1,64 @@
+[
+  {
+    "name": "search_documents",
+    "description": "Searches over uploaded or indexed documents. MVP returns mock search results.",
+    "input_schema": {
+      "query": "string"
+    },
+    "enabled": false,
+    "mock_result": "Found 3 relevant document chunks."
+  },
+  {
+    "name": "calculator",
+    "description": "Performs basic arithmetic calculations.",
+    "input_schema": {
+      "expression": "string"
+    },
+    "enabled": true,
+    "mock_result": "42"
+  },
+  {
+    "name": "web_search_mock",
+    "description": "Returns mock web search results without using external network access.",
+    "input_schema": {
+      "query": "string"
+    },
+    "enabled": true,
+    "mock_result": "Mock web result: 2 relevant public pages."
+  },
+  {
+    "name": "sql_query_mock",
+    "description": "Executes a mock SQL query against a fake database.",
+    "input_schema": {
+      "query": "string"
+    },
+    "enabled": false,
+    "mock_result": "Returned 5 rows."
+  },
+  {
+    "name": "get_current_date",
+    "description": "Returns current date.",
+    "input_schema": {},
+    "enabled": false,
+    "mock_result": "2026-04-30"
+  },
+  {
+    "name": "summarize_text",
+    "description": "Summarizes long text into a short structured summary.",
+    "input_schema": {
+      "text": "string"
+    },
+    "enabled": false,
+    "mock_result": "Summary: mock summary result."
+  },
+  {
+    "name": "extract_json",
+    "description": "Extracts structured JSON from unstructured text.",
+    "input_schema": {
+      "text": "string",
+      "schema": "object"
+    },
+    "enabled": false,
+    "mock_result": "{\"status\": \"ok\"}"
+  }
+]
