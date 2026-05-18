@@ -1,0 +1,140 @@
+agent_type: text2sql
+agent_name: sql-agent
+agent_description: хочу работать со своими схемами
+target_user: команды цпэр
+main_goal: null
+system_prompt: null
+llm_config:
+  provider: ollama
+  model_name: qwen3.5:2b
+  base_url: http://localhost:11434
+  temperature: 0.2
+text2sql_config:
+  department: цпэр
+  database:
+    dialect: postgres
+    allowed_schemas:
+    - production
+    allowed_tables:
+    - production.customers
+    - production.goods
+    - production.services
+    forbidden_tables: []
+  business_glossary:
+    sql: agent
+  security:
+    select_only: true
+    pii_policy: deny
+    max_rows: 100
+    allowed_sql_operations:
+    - SELECT
+    forbidden_sql_operations:
+    - INSERT
+    - UPDATE
+    - DELETE
+    - DROP
+    - ALTER
+  examples: []
+knowledge_base_config:
+  sources: []
+  allowed_sources: []
+  forbidden_sources: []
+  retrieval_mode: null
+  retrieval:
+    vector_search: true
+    keyword_search: true
+    reranker: false
+    top_k: 10
+  chunking: {}
+  metadata_filters: {}
+  citation_policy: null
+  fallback_policy: null
+  evaluation_questions: []
+response_format: markdown
+status: ready
+agent_id: 3b5555ef-144a-4e46-96e9-1631b48165a3
+readiness:
+  score: 1.0
+  blocking_missing: []
+  recommended_missing: []
+decision_log:
+- field: agent_type
+  value: text2sql
+  source_message: sql-agent
+  reason: Извлечено из сообщения пользователя или structured builder patch.
+  timestamp: '2026-05-18T10:47:05.370317Z'
+- field: text2sql_config.business_glossary.sql
+  value: agent
+  source_message: sql-agent
+  reason: Извлечено из сообщения пользователя или structured builder patch.
+  timestamp: '2026-05-18T10:47:05.370354Z'
+- field: agent_name
+  value: sql-agent
+  source_message: sql-agent
+  reason: Извлечено из сообщения пользователя или structured builder patch.
+  timestamp: '2026-05-18T10:47:05.370363Z'
+- field: agent_type
+  value: text2sql
+  source_message: для команды цпэр
+  reason: 'Команда ЦПЭР требует SQL-запросов для анализа данных, что соответствует
+    разрешенному типу agent_type: text2sql'
+  timestamp: '2026-05-18T10:47:11.804639Z'
+- field: text2sql_config.department
+  value: цпэр
+  source_message: для команды цпэр
+  reason: Извлечено из сообщения пользователя или structured builder patch.
+  timestamp: '2026-05-18T10:47:11.804657Z'
+- field: agent_type
+  value: text2sql
+  source_message: postgres
+  reason: Извлечено из сообщения пользователя или structured builder patch.
+  timestamp: '2026-05-18T10:47:29.098562Z'
+- field: text2sql_config.database.dialect
+  value: postgres
+  source_message: postgres
+  reason: Пользователь предоставил 'postgres', что соответствует разрешенному типу
+    dialect для text2sql.
+  timestamp: '2026-05-18T10:47:29.098596Z'
+- field: agent_type
+  value: text2sql
+  source_message: разрешена схема production а таблицы customers, goods, services
+  reason: Извлечено из сообщения пользователя или structured builder patch.
+  timestamp: '2026-05-18T10:47:54.098294Z'
+- field: text2sql_config.database.allowed_schemas
+  value:
+  - production
+  source_message: разрешена схема production а таблицы customers, goods, services
+  reason: Извлечено из сообщения пользователя или structured builder patch.
+  timestamp: '2026-05-18T10:47:54.098320Z'
+- field: text2sql_config.database.allowed_tables
+  value:
+  - production.customers
+  - production.goods
+  - production.services
+  source_message: разрешена схема production а таблицы customers, goods, services
+  reason: Добавлено поле для указания разрешенных таблиц в контексте схемы production,
+    чтобы агент мог безопасно выполнять запросы только по этим таблицам.
+  timestamp: '2026-05-18T10:47:54.098328Z'
+- field: agent_type
+  value: knowledge_base
+  source_message: deny
+  reason: Извлечено из сообщения пользователя или structured builder patch.
+  timestamp: '2026-05-18T10:48:02.052262Z'
+- field: text2sql_config.security.pii_policy
+  value: deny
+  source_message: deny
+  reason: Извлечено из сообщения пользователя или structured builder patch.
+  timestamp: '2026-05-18T10:48:02.052281Z'
+- field: agent_type
+  value: text2sql
+  source_message: только те что есть в бд
+  reason: Извлечено из сообщения пользователя или structured builder patch.
+  timestamp: '2026-05-18T10:48:40.392072Z'
+- field: skipped_fields
+  value:
+  - text2sql_config.database.forbidden_tables
+  source_message: нет
+  reason: Извлечено из сообщения пользователя или structured builder patch.
+  timestamp: '2026-05-18T10:48:53.796709Z'
+skipped_fields:
+- text2sql_config.database.forbidden_tables
