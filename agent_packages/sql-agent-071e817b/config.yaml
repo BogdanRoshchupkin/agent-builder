@@ -1,0 +1,129 @@
+agent_type: text2sql
+agent_name: sql-agent
+agent_description: хочу работать со своими схемами и таблицами
+target_user: null
+main_goal: null
+system_prompt: null
+llm_config:
+  provider: ollama
+  model_name: qwen3.5:2b
+  base_url: http://localhost:11434
+  temperature: 0.2
+text2sql_config:
+  department: ЦПЭР отдел
+  database:
+    dialect: postgres
+    allowed_schemas:
+    - production
+    allowed_tables:
+    - production.customers
+    - production.goods
+    - production.services
+    forbidden_tables: []
+  business_glossary:
+    sql: agent
+  security:
+    select_only: true
+    pii_policy: deny
+    max_rows: 100
+    allowed_sql_operations:
+    - SELECT
+    forbidden_sql_operations:
+    - INSERT
+    - UPDATE
+    - DELETE
+    - DROP
+    - ALTER
+  examples: []
+knowledge_base_config:
+  sources: []
+  allowed_sources: []
+  forbidden_sources: []
+  retrieval_mode: null
+  retrieval:
+    vector_search: true
+    keyword_search: true
+    reranker: false
+    top_k: 10
+  chunking: {}
+  metadata_filters: {}
+  citation_policy: null
+  fallback_policy: null
+  evaluation_questions: []
+response_format: markdown
+status: ready
+agent_id: 071e817b-7da5-4a67-9b05-8969f19c53f3
+readiness:
+  score: 1.0
+  blocking_missing: []
+  recommended_missing: []
+decision_log:
+- field: agent_type
+  value: text2sql
+  source_message: хочу работать со своими схемами и таблицами
+  reason: Извлечено из сообщения пользователя или structured builder patch.
+  timestamp: '2026-05-18T12:52:57.731817Z'
+- field: agent_type
+  value: text2sql
+  source_message: sql-agent
+  reason: Извлечено из сообщения пользователя или structured builder patch.
+  timestamp: '2026-05-18T12:53:50.559609Z'
+- field: text2sql_config.business_glossary.sql
+  value: agent
+  source_message: sql-agent
+  reason: Извлечено из сообщения пользователя или structured builder patch.
+  timestamp: '2026-05-18T12:53:50.559621Z'
+- field: agent_name
+  value: sql-agent
+  source_message: sql-agent
+  reason: Извлечено из сообщения пользователя или structured builder patch.
+  timestamp: '2026-05-18T12:53:50.559623Z'
+- field: text2sql_config.department
+  value: ЦПЭР отдел
+  source_message: ЦПЭР отдел
+  reason: Извлечено из сообщения пользователя или structured builder patch.
+  timestamp: '2026-05-18T12:54:13.181805Z'
+- field: agent_type
+  value: text2sql
+  source_message: postgres
+  reason: Извлечено из сообщения пользователя или structured builder patch.
+  timestamp: '2026-05-18T12:54:28.597253Z'
+- field: text2sql_config.database.dialect
+  value: postgres
+  source_message: postgres
+  reason: Пользователь ввел 'postgres', что соответствует разрешенному типу dialect
+    для text2sql_config
+  timestamp: '2026-05-18T12:54:28.597270Z'
+- field: agent_type
+  value: text2sql
+  source_message: разрешена схема production а таблицы customers, goods, services
+  reason: Извлечено из сообщения пользователя или structured builder patch.
+  timestamp: '2026-05-18T12:55:29.953717Z'
+- field: text2sql_config.database.allowed_schemas
+  value:
+  - production
+  source_message: разрешена схема production а таблицы customers, goods, services
+  reason: Добавлена разрешенная схема 'production' согласно запросу.
+  timestamp: '2026-05-18T12:55:29.953753Z'
+- field: text2sql_config.database.allowed_tables
+  value:
+  - production.customers
+  - production.goods
+  - production.services
+  source_message: разрешена схема production а таблицы customers, goods, services
+  reason: Добавлены разрешенные таблицы 'customers', 'goods', 'services' согласно
+    запросу.
+  timestamp: '2026-05-18T12:55:29.953759Z'
+- field: text2sql_config.security.pii_policy
+  value: deny
+  source_message: deny
+  reason: Извлечено из сообщения пользователя или structured builder patch.
+  timestamp: '2026-05-18T12:55:50.254006Z'
+- field: skipped_fields
+  value:
+  - text2sql_config.database.forbidden_tables
+  source_message: нет
+  reason: Извлечено из сообщения пользователя или structured builder patch.
+  timestamp: '2026-05-18T12:56:05.572409Z'
+skipped_fields:
+- text2sql_config.database.forbidden_tables
