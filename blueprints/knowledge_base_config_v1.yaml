@@ -1,0 +1,19 @@
+name: knowledge_base_config_v1
+agent_type: knowledge_base
+required_fields:
+  - sources
+  - allowed_sources
+  - retrieval_mode
+  - chunking
+  - citation_policy
+  - fallback_policy
+recommended_fields:
+  - metadata_filters
+  - evaluation_questions
+questions:
+  sources: "Какие документы, папки или базы знаний должен использовать агент?"
+  allowed_sources: "Какие источники явно разрешены для поиска?"
+  retrieval_mode: "Как искать знания: keyword, semantic или hybrid?"
+  chunking: "Какие правила нарезки документов нужны?"
+  citation_policy: "Нужно ли обязательно показывать источники?"
+  fallback_policy: "Что делать, если в источниках нет ответа?"

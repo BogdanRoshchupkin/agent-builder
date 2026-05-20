@@ -1,0 +1,34 @@
+name: text2sql_config_v1
+agent_type: text2sql
+required_fields:
+  - department
+  - database.dialect
+  - database.allowed_tables
+  - security.pii_policy
+  - security.allowed_sql_operations
+  - business_glossary
+  - examples
+recommended_fields:
+  - database.allowed_schemas
+  - database.forbidden_tables
+  - test_cases
+  - guardrails
+questions:
+  department: "Для какого отдела или команды создаём Text2SQL-агента?"
+  database.dialect: "Какая СУБД используется: Postgres, MySQL, BigQuery, Snowflake или другая?"
+  database.allowed_tables: "Какие схемы и таблицы агенту разрешено использовать?"
+  security.pii_policy: "Как обрабатывать персональные данные: deny, mask, allow или needs_review?"
+  security.allowed_sql_operations: "Подтвердите, что агенту разрешён только SELECT."
+  business_glossary: "Что означают ключевые бизнес-термины вроде выручки, активного клиента, заказа?"
+  examples: "Дайте 2-3 примера вопроса пользователя и ожидаемого SQL."
+defaults:
+  security.select_only: true
+  security.max_rows: 100
+  security.allowed_sql_operations:
+    - SELECT
+  security.forbidden_sql_operations:
+    - INSERT
+    - UPDATE
+    - DELETE
+    - DROP
+    - ALTER

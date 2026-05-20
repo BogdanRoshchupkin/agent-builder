@@ -6,15 +6,13 @@ import streamlit as st
 
 from models import AgentSpec, ModelConfig
 from services.model_registry import get_available_models, get_default_base_url
-from services.tool_registry import load_tools
 from ui import (
     render_builder_page,
     render_config_page,
     render_playground_page,
     render_saved_agents_page,
-    render_tools_page,
 )
-from ui.display import PAGE_BUILDER, PAGE_CONFIG, PAGE_PLAYGROUND, PAGE_SAVED, PAGE_TOOLS, PAGES
+from ui.display import PAGE_BUILDER, PAGE_CONFIG, PAGE_PLAYGROUND, PAGE_SAVED, PAGES
 from ui.sidebar import render_sidebar
 
 logging.basicConfig(
@@ -31,17 +29,25 @@ def initialize_session_state() -> None:
             {
                 "role": "assistant",
                 "content": (
-                    "Опишите, какого агента вы хотите собрать. Я помогу уточнить требования, "
-                    "подобрать tools и собрать рабочий AgentSpec."
+                    "Выберите тип агента: Text2SQL для баз данных или KnowledgeBase для документов. "
+                    "После этого напишите требования своими словами, а я буду задавать по одному уточняющему вопросу."
                 ),
             }
         ]
+    if "last_builder_result" not in st.session_state:
+        st.session_state.last_builder_result = None
+    if "pending_builder_field" not in st.session_state:
+        st.session_state.pending_builder_field = None
+    if "scroll_builder_to_bottom" not in st.session_state:
+        st.session_state.scroll_builder_to_bottom = False
     if "playground_messages" not in st.session_state:
         st.session_state.playground_messages = []
     if "selected_agent_id" not in st.session_state:
         st.session_state.selected_agent_id = None
     if "last_trace" not in st.session_state:
         st.session_state.last_trace = None
+    if "last_git_publish_result" not in st.session_state:
+        st.session_state.last_git_publish_result = None
     if "current_page" not in st.session_state:
         st.session_state.current_page = PAGE_BUILDER
     if "focus_field" not in st.session_state:
@@ -49,7 +55,6 @@ def initialize_session_state() -> None:
     if "current_agent_spec" not in st.session_state:
         default_models = get_available_models()
         st.session_state.current_agent_spec = AgentSpec(
-            tools=load_tools(),
             llm_config=ModelConfig(
                 model_name=default_models[0],
                 base_url=get_default_base_url(),
@@ -131,13 +136,8 @@ def main() -> None:
     inject_styles()
 
     st.title("Agent Builder MVP")
-    st.caption("Конструктор AI-агентов с guided flow, локальным хранением и live-вызовами Ollama.")
     render_sidebar(st.session_state.current_agent_spec)
 
-    st.info(
-        "Рекомендуемый порядок работы: 1) Сборка агента через чат, 2) проверка и правка в конфиге, "
-        "3) тест в песочнице, 4) сохранение итоговой версии."
-    )
     page = st.radio(
         "Навигация",
         options=PAGES,
@@ -150,8 +150,6 @@ def main() -> None:
         render_builder_page()
     elif page == PAGE_CONFIG:
         render_config_page()
-    elif page == PAGE_TOOLS:
-        render_tools_page()
     elif page == PAGE_PLAYGROUND:
         render_playground_page()
     else:

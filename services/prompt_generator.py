@@ -4,20 +4,31 @@ from models import AgentSpec
 
 
 def generate_system_prompt(agent_spec: AgentSpec) -> str:
-    role = agent_spec.agent_description or "AI-агент общего назначения"
+    role = agent_spec.agent_description or "AI-агент для выбранного fixed runtime"
     goal = agent_spec.main_goal or "помогать пользователю по заявленной задаче"
     user = agent_spec.target_user or "внутренний пользователь"
-    enabled_tools = ", ".join(tool.name for tool in agent_spec.tools if tool.enabled) or "нет"
-    guardrails = (
-        "\n".join(f"- {item.rule}" for item in agent_spec.guardrails)
-        if agent_spec.guardrails
-        else "- Не выдумывай факты и явно помечай неопределённость."
-    )
-    memory = (
-        f"{agent_spec.memory_policy.type}: {agent_spec.memory_policy.description}"
-        if agent_spec.memory_policy.enabled
-        else "none: долговременная память отключена."
-    )
+    typed_runtime = ""
+    if agent_spec.agent_type == "text2sql" and agent_spec.text2sql_config:
+        cfg = agent_spec.text2sql_config
+        typed_runtime = f"""
+Text2SQL runtime config:
+- Dialect: {cfg.database.dialect or "not specified"}
+- Allowed tables: {", ".join(cfg.database.allowed_tables) or "not specified"}
+- Forbidden tables: {", ".join(cfg.database.forbidden_tables) or "none"}
+- SELECT only: {cfg.security.select_only}
+- PII policy: {cfg.security.pii_policy or "not specified"}
+- Max rows: {cfg.security.max_rows}
+- Business glossary: {cfg.business_glossary or "not specified"}
+"""
+    elif agent_spec.agent_type == "knowledge_base" and agent_spec.knowledge_base_config:
+        cfg = agent_spec.knowledge_base_config
+        typed_runtime = f"""
+Knowledge Base runtime config:
+- Sources: {", ".join(cfg.sources) or "not specified"}
+- Retrieval mode: {cfg.retrieval_mode or "not specified"}
+- Citation policy: {cfg.citation_policy or "not specified"}
+- Fallback policy: {cfg.fallback_policy or "not specified"}
+"""
 
     return f"""Ты — {role}.
 
@@ -28,29 +39,20 @@ def generate_system_prompt(agent_spec: AgentSpec) -> str:
 - {user}
 
 Разрешённые действия:
-- Отвечай по задаче пользователя, опираясь на доступный контекст и включённые tools.
+- Отвечай по задаче пользователя, опираясь на выбранный fixed runtime config.
 - Если данных недостаточно, задай короткий уточняющий вопрос.
-- Если нужен инструмент, используй только разрешённые tools.
 
 Запрещённые действия:
-- Не выдумывай факты, документы, регламенты, источники или результаты инструментов.
+- Не выдумывай факты, документы, регламенты, источники или результаты.
 - Не раскрывай внутренние рассуждения или chain-of-thought.
 - Не выходи за рамки роли и задачи агента.
 
-Правила использования tools:
-- Разрешённые tools: {enabled_tools}.
-- Используй tool только когда это улучшает точность ответа.
-- После tool-call кратко интегрируй результат в ответ без лишней технической детализации.
-
-Память:
-- {memory}
+Typed runtime:
+{typed_runtime or f"- Agent type: {agent_spec.agent_type}"}
 
 Формат ответа:
 - Используй формат `{agent_spec.response_format}`.
 - Держи ответ структурированным и практичным.
-
-Guardrails:
-{guardrails}
 
 Критерии качества:
 - Точность важнее полноты.

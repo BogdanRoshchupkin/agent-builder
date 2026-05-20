@@ -1,0 +1,50 @@
+agent_type: text2sql
+agent_name: sales_text2sql
+agent_description: null
+target_user: null
+main_goal: null
+system_prompt: null
+llm_config:
+  provider: ollama
+  model_name: qwen3.5:2b
+  base_url: http://localhost:11434
+  temperature: 0.2
+text2sql_config:
+  department: sales
+  database:
+    dialect: postgres
+    allowed_schemas: []
+    allowed_tables:
+    - sales.orders
+    forbidden_tables: []
+  business_glossary:
+    revenue: paid orders
+  security:
+    select_only: true
+    pii_policy: deny
+    max_rows: 100
+    allowed_sql_operations:
+    - SELECT
+    forbidden_sql_operations:
+    - INSERT
+    - UPDATE
+    - DELETE
+    - DROP
+    - ALTER
+  examples: []
+knowledge_base_config: null
+tools: []
+memory_policy:
+  enabled: false
+  type: none
+  description: null
+guardrails: []
+response_format: markdown
+test_cases: []
+status: draft
+agent_id: null
+readiness:
+  score: 0.0
+  blocking_missing: []
+  recommended_missing: []
+decision_log: []
